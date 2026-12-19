@@ -119,6 +119,11 @@ EXTRA_LANGUAGES := true
 
 TW_MAX_BRIGHTNESS := 255
 TW_DEFAULT_BRIGHTNESS := 128
+# TWRP blanks and unblanks the panel once at start; the in-cell touch controller
+# (FocalTech FT8201, Himax HX83100) stays dead until the next unblank. Only use the
+# backlight for screen blanking.
+TW_NO_SCREEN_BLANK := true
+TW_BRIGHTNESS_PATH := "/sys/class/leds/lcd-backlight/brightness"
 
 TARGET_RECOVERY_DEVICE_MODULES += \
     libandroidicu \
